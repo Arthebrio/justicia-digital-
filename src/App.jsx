@@ -10,12 +10,12 @@ import {
   Orbit,
 } from 'lucide-react'
 import VisorOrbital3D from './components/VisorOrbital3D.jsx'
-import { datasetJusticiaDigital } from './data/datosNodosJd.js'
+import { META_TEMA, NODOS_TEMA } from './data/temaActivo.js'
 import { obtenerSatelitesEnriquecidos } from './utils/grafoUtils.js'
 
 const nodoInicial =
-  datasetJusticiaDigital.find((nodo) => nodo.id === 3) ??
-  datasetJusticiaDigital[0]
+  NODOS_TEMA.find((nodo) => nodo.id === META_TEMA.nodoInicialId) ??
+  NODOS_TEMA[0]
 const mediaEscritorio = '(min-width: 900px)'
 
 function obtenerExtracto(definicion) {
@@ -49,12 +49,8 @@ export default function App() {
   }, [])
 
   const nodoActivo =
-    datasetJusticiaDigital.find((nodo) => nodo.id === nodoActivoId) ??
-    nodoInicial
-  const satelites = obtenerSatelitesEnriquecidos(
-    nodoActivo,
-    datasetJusticiaDigital,
-  )
+    NODOS_TEMA.find((nodo) => nodo.id === nodoActivoId) ?? nodoInicial
+  const satelites = obtenerSatelitesEnriquecidos(nodoActivo, NODOS_TEMA)
 
   function navegarA(nodo) {
     if (!nodo) return
@@ -77,20 +73,24 @@ export default function App() {
     <div className="app-shell">
       <header className="site-header">
         <div className="site-header__inner">
-          <a className="brand" href="/" aria-label="LEXIA_mx, inicio">
+          <a
+            className="brand"
+            href="/"
+            aria-label={`${META_TEMA.marca}, inicio`}
+          >
             <span className="brand-mark" aria-hidden="true">
               <Network size={20} strokeWidth={1.8} />
             </span>
-            <span className="brand-name">LEXIA_mx</span>
+            <span className="brand-name">{META_TEMA.marca}</span>
             <span className="brand-divider" />
             <span className="brand-context">
-              Justicia Digital
-              <span>Libro Octavo · CNPCF</span>
+              {META_TEMA.titulo}
+              <span>{META_TEMA.subtitulo}</span>
             </span>
           </a>
           <a
             className="home-link"
-            href="https://juristech-mx.onrender.com"
+            href={META_TEMA.urlInicio}
             target="_blank"
             rel="noreferrer"
           >
@@ -112,14 +112,12 @@ export default function App() {
             <div className="sidebar-heading">
               <div>
                 <h2>Conceptos</h2>
-                <p>{datasetJusticiaDigital.length} nodos en el mapa</p>
+                <p>{NODOS_TEMA.length} nodos en el mapa</p>
               </div>
-              <span className="count-badge">
-                {datasetJusticiaDigital.length}
-              </span>
+              <span className="count-badge">{NODOS_TEMA.length}</span>
             </div>
             <nav className="concept-list" aria-label="Lista de conceptos">
-              {datasetJusticiaDigital.map((nodo) => (
+              {NODOS_TEMA.map((nodo) => (
                 <button
                   className={`concept-item${nodo.id === nodoActivoId ? ' is-active' : ''}`}
                   key={nodo.id}
@@ -178,7 +176,7 @@ export default function App() {
                       </span>
                       <span className="index-toggle-mobile">
                         {indiceAbierto ? 'Cerrar índice' : 'Explorar índice'} (
-                        {datasetJusticiaDigital.length})
+                        {NODOS_TEMA.length})
                       </span>
                     </button>
                     <p>Arrastra para rotar · Rueda para acercar o alejar</p>
@@ -188,9 +186,7 @@ export default function App() {
                   nodoCentro={nodoActivo}
                   satelitesEnriquecidos={satelites}
                   onSateliteClick={(id) => {
-                    const nodo = datasetJusticiaDigital.find(
-                      (item) => item.id === id,
-                    )
+                    const nodo = NODOS_TEMA.find((item) => item.id === id)
                     navegarA(nodo)
                   }}
                 />
@@ -230,9 +226,7 @@ export default function App() {
                         className="relation-item"
                         onClick={() =>
                           navegarA(
-                            datasetJusticiaDigital.find(
-                              (nodo) => nodo.id === satelite.id,
-                            ),
+                            NODOS_TEMA.find((nodo) => nodo.id === satelite.id),
                           )
                         }
                       >
@@ -264,11 +258,8 @@ export default function App() {
       </main>
 
       <footer className="site-footer">
-        <span>LEXIA_mx</span>
-        <span>
-          Navegación semántica · Código Nacional de Procedimientos Civiles y
-          Familiares
-        </span>
+        <span>{META_TEMA.marca}</span>
+        <span>{META_TEMA.piePagina}</span>
       </footer>
     </div>
   )

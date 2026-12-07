@@ -1,34 +1,19 @@
 /* ════════════════════════════════════════════════════════════════════
-   grafos_data_octavo.js — LEXIA_mx
-   Libro Octavo · Justicia Digital
-   Código Nacional de Procedimientos Civiles y Familiares
-
-   Generado desde: just_digital.csv + relaciones.csv
-   29 nodos · 248 relaciones normativas
-
-   ESTRUCTURA DE CADA NODO:
-   ─────────────────────────────────────────────────────────────────
-   id             → identificador único (1–29)
-   centro_label   → nombre completo del concepto jurídico
-   texto_esfera   → etiqueta corta (se muestra dentro de la esfera 3D)
-   radio_centro   → radio visual cuando el nodo ES EL CENTRO (0.65–0.90)
-   radio_satelite → radio visual cuando el nodo ES SATÉLITE  (0.45–0.65)
-   tamanio        → escala 1–10 derivada de radio_centro
-                    (campo requerido por el motor three-visualizer.js)
-   orbita         → capa orbital propia del nodo:
-                    3 = nuclear/identidad  (conceptos esenciales)
-                    2 = gobernanza/operación
-                    1 = contexto/riesgo    (conceptos periféricos)
-   definicion     → definición normativa basada en el texto legal
-   satelites      → nodos relacionados, cada uno con:
-                    { id, orbita, vinculo }
-                     id     → id del nodo satélite
-                     orbita → distancia orbital desde este centro
-                              (1=cercano, 2=medio, 3=lejano)
-                     vinculo → texto descriptivo de la relación
+   temaActivo.js — LEXIA_mx
+   Archivo único de configuración y conocimiento del mapa semántico.
+   Para crear un mapa nuevo, edita META_TEMA y sustituye NODOS_TEMA.
    ════════════════════════════════════════════════════════════════════ */
 
-export const datasetJusticiaDigital = [
+export const META_TEMA = {
+  marca: 'LEXIA_mx',
+  titulo: 'Justicia Digital',
+  subtitulo: 'Libro Octavo · CNPCF',
+  urlInicio: 'https://juristech-mx.onrender.com',
+  piePagina: 'Navegación semántica · Código Nacional de Procedimientos Civiles y Familiares',
+  nodoInicialId: 3,
+}
+
+export const NODOS_TEMA = [
   // ── Nodo 1: Expediente electrónico ──
   {
     id:             1,
@@ -36,7 +21,6 @@ export const datasetJusticiaDigital = [
     texto_esfera:   'Expediente Electrónico',
     radio_centro:   0.9,
     radio_satelite: 0.65,
-    tamanio:        10,
     orbita:         3,
     definicion:     `Registro digital que almacena cronológicamente las actuaciones de un juicio, siendo un reflejo fiel del expediente físico y pudiendo ser la única modalidad si las partes acuerdan`,
     satelites: [
@@ -61,7 +45,6 @@ export const datasetJusticiaDigital = [
     texto_esfera:   'Firma elec avanzada',
     radio_centro:   0.9,
     radio_satelite: 0.65,
-    tamanio:        10,
     orbita:         3,
     definicion:     `Herramienta digital autenticada que otorga validez legal a promociones y actuaciones, poseyendo el mismo valor jurídico que la firma autógrafa para manifestar la voluntad dentro del proceso`,
     satelites: [
@@ -85,7 +68,6 @@ export const datasetJusticiaDigital = [
     texto_esfera:   'Justicia Digital',
     radio_centro:   0.9,
     radio_satelite: 0.65,
-    tamanio:        10,
     orbita:         3,
     definicion:     `Marco normativo para tramitar procedimientos en línea e integrar expedientes electrónicos nacionalmente, garantizando un sistema equitativo, seguro y gratuito para todas las partes involucradas en los juicios`,
     satelites: [
@@ -108,7 +90,6 @@ export const datasetJusticiaDigital = [
     texto_esfera:   'Procedimiento en línea',
     radio_centro:   0.85,
     radio_satelite: 0.61,
-    tamanio:        9,
     orbita:         2,
     definicion:     `Tramitación de juicios mediante herramientas tecnológicas y sistemas digitales autorizados, permitiendo a las partes litigar a distancia con plena validez jurídica según el marco legal vigente`,
     satelites: [
@@ -131,7 +112,6 @@ export const datasetJusticiaDigital = [
     texto_esfera:   'Seguridad Información',
     radio_centro:   0.85,
     radio_satelite: 0.61,
-    tamanio:        9,
     orbita:         2,
     definicion:     `Garantía obligatoria de confidencialidad, integridad y disponibilidad de los datos procesales, protegiéndolos mediante medidas técnicas contra cualquier acceso, pérdida, alteración o modificación no autorizada por la ley`,
     satelites: [
@@ -155,7 +135,6 @@ export const datasetJusticiaDigital = [
     texto_esfera:   'Equivalencia Funcional',
     radio_centro:   0.85,
     radio_satelite: 0.61,
-    tamanio:        9,
     orbita:         2,
     definicion:     `Principio rector que prohíbe negar efectos jurídicos o validez a la información por el solo hecho de encontrarse contenida en un documento electrónico o en un mensaje digital`,
     satelites: [
@@ -176,7 +155,6 @@ export const datasetJusticiaDigital = [
     texto_esfera:   'Neutralidad Tecnológica',
     radio_centro:   0.8,
     radio_satelite: 0.57,
-    tamanio:        8,
     orbita:         2,
     definicion:     `Principio que impide imponer tecnologías específicas, permitiendo el uso de diversos sistemas digitales autorizados por los Consejos de la Judicatura sin favorecer a un desarrollador o software particular`,
     satelites: [
@@ -199,7 +177,6 @@ export const datasetJusticiaDigital = [
     texto_esfera:   'Ciberseguridad',
     radio_centro:   0.8,
     radio_satelite: 0.57,
-    tamanio:        8,
     orbita:         2,
     definicion:     `Conjunto de políticas y medidas técnicas implementadas por las autoridades para mitigar riesgos cibernéticos, protegiendo los sistemas de justicia digital contra ataques, intrusiones o alteraciones de datos sensibles`,
     satelites: [
@@ -219,7 +196,6 @@ export const datasetJusticiaDigital = [
     texto_esfera:   'Audiencias Virtuales',
     radio_centro:   0.8,
     radio_satelite: 0.57,
-    tamanio:        8,
     orbita:         2,
     definicion:     `Diligencias procesales celebradas mediante videoconferencia u otros medios de comunicación a distancia, permitiendo la participación de las partes sin necesidad de presencia física en el juzgado o local`,
     satelites: [
@@ -243,7 +219,6 @@ export const datasetJusticiaDigital = [
     texto_esfera:   'FIREL',
     radio_centro:   0.75,
     radio_satelite: 0.53,
-    tamanio:        7,
     orbita:         1,
     definicion:     `Firma Electrónica Certificada del Poder Judicial de la Federación, utilizada como ejemplo de firma electrónica avanzada homologada para autenticar de forma segura las promociones enviadas al sistema`,
     satelites: [
@@ -265,7 +240,6 @@ export const datasetJusticiaDigital = [
     texto_esfera:   'Evidencia digital',
     radio_centro:   0.75,
     radio_satelite: 0.53,
-    tamanio:        7,
     orbita:         1,
     definicion:     `Registro electrónico o videograbado generado durante las audiencias virtuales para certificar la identidad de los participantes y documentar legalmente el desarrollo de las actuaciones y diligencias celebradas`,
     satelites: [
@@ -288,7 +262,6 @@ export const datasetJusticiaDigital = [
     texto_esfera:   'Digitalización',
     radio_centro:   0.75,
     radio_satelite: 0.53,
-    tamanio:        7,
     orbita:         1,
     definicion:     `Acto de convertir documentos físicos en archivos electrónicos para incorporarlos al expediente digital, requiriendo la certificación de un funcionario facultado para garantizar la fidelidad del documento resultante`,
     satelites: [
@@ -311,7 +284,6 @@ export const datasetJusticiaDigital = [
     texto_esfera:   'Sincronización',
     radio_centro:   0.75,
     radio_satelite: 0.53,
-    tamanio:        7,
     orbita:         1,
     definicion:     `Proceso técnico y jurídico para asegurar que el expediente electrónico sea un reflejo fiel del físico, manteniendo la misma información ordenada cronológicamente y certificada por un funcionario`,
     satelites: [
@@ -334,7 +306,6 @@ export const datasetJusticiaDigital = [
     texto_esfera:   'Interrupción Sistema',
     radio_centro:   0.7,
     radio_satelite: 0.49,
-    tamanio:        6,
     orbita:         1,
     definicion:     `Fallas técnicas o casos fortuitos que impiden el acceso a las plataformas judiciales, provocando la suspensión justificada de los plazos legales por el tiempo que dure la incidencia técnica`,
     satelites: [
@@ -355,7 +326,6 @@ export const datasetJusticiaDigital = [
     texto_esfera:   'Poderes Judiciales',
     radio_centro:   0.7,
     radio_satelite: 0.49,
-    tamanio:        6,
     orbita:         1,
     definicion:     `Instituciones responsables de proveer la infraestructura tecnológica, mantener sistemas funcionales y accesibles, además de implementar políticas de ciberseguridad y realizar respaldos de la información de los expedientes`,
     satelites: [
@@ -377,7 +347,6 @@ export const datasetJusticiaDigital = [
     texto_esfera:   'Persona Juzgadora',
     radio_centro:   0.7,
     radio_satelite: 0.49,
-    tamanio:        6,
     orbita:         1,
     definicion:     `Autoridad encargada de dirigir los procedimientos digitales, presidir audiencias virtuales, valorar pruebas y dictar sentencias, explicando sus resoluciones en lenguaje sencillo para la comprensión de las partes`,
     satelites: [
@@ -404,7 +373,6 @@ export const datasetJusticiaDigital = [
     texto_esfera:   'Consejo Judicatura',
     radio_centro:   0.7,
     radio_satelite: 0.49,
-    tamanio:        6,
     orbita:         1,
     definicion:     `Órganos encargados de autorizar los sistemas tecnológicos y reglamentos técnicos que permiten la operación de la justicia digital, supervisando el cumplimiento de los estándares de seguridad establecidos`,
     satelites: [
@@ -427,7 +395,6 @@ export const datasetJusticiaDigital = [
     texto_esfera:   'Lenguaje Sencillo',
     radio_centro:   0.65,
     radio_satelite: 0.45,
-    tamanio:        5,
     orbita:         1,
     definicion:     `Obligación de la persona juzgadora de explicar el sentido de su sentencia de forma clara y comprensible antes de su redacción formal, facilitando el entendimiento para los ciudadanos`,
     satelites: [
@@ -448,7 +415,6 @@ export const datasetJusticiaDigital = [
     texto_esfera:   'Áreas Transmisión',
     radio_centro:   0.65,
     radio_satelite: 0.45,
-    tamanio:        5,
     orbita:         1,
     definicion:     `Espacios físicos específicos desde donde deben declarar testigos o peritos en audiencias virtuales, diseñados para garantizar que el declarante no sea asistido ni influenciado externamente por terceros`,
     satelites: [
@@ -470,7 +436,6 @@ export const datasetJusticiaDigital = [
     texto_esfera:   'Desahog Pruebas',
     radio_centro:   0.65,
     radio_satelite: 0.45,
-    tamanio:        5,
     orbita:         1,
     definicion:     `Fase procesal realizada de forma virtual donde se presentan testimonios o peritajes, requiriendo medidas de seguridad adicionales para evitar que los declarantes reciban asistencia externa durante su declaración`,
     satelites: [
@@ -492,7 +457,6 @@ export const datasetJusticiaDigital = [
     texto_esfera:   'Identificación Oficial',
     radio_centro:   0.65,
     radio_satelite: 0.45,
-    tamanio:        5,
     orbita:         1,
     definicion:     `Documento original que los participantes deben exhibir ante la cámara durante las audiencias virtuales para acreditar su identidad legal y permitir la generación de la evidencia digital correspondiente`,
     satelites: [
@@ -512,7 +476,6 @@ export const datasetJusticiaDigital = [
     texto_esfera:   'Respaldo de Datos',
     radio_centro:   0.65,
     radio_satelite: 0.45,
-    tamanio:        5,
     orbita:         1,
     definicion:     `Obligación técnica de los Poderes Judiciales de mantener copias de seguridad seguras de toda la información electrónica de los expedientes para garantizar su permanencia, conservación y recuperación ante fallo`,
     satelites: [
@@ -535,7 +498,6 @@ export const datasetJusticiaDigital = [
     texto_esfera:   'Certificados Digitales',
     radio_centro:   0.65,
     radio_satelite: 0.45,
-    tamanio:        5,
     orbita:         1,
     definicion:     `Herramientas tecnológicas que validan la identidad de los firmantes y la vigencia de sus firmas electrónicas, cuya verificación periódica es responsabilidad de la autoridad para garantizar seguridad`,
     satelites: [
@@ -557,7 +519,6 @@ export const datasetJusticiaDigital = [
     texto_esfera:   'No Discriminación',
     radio_centro:   0.65,
     radio_satelite: 0.45,
-    tamanio:        5,
     orbita:         1,
     definicion:     `Concepto ligado a la equivalencia funcional que garantiza el mismo trato legal y procesal para la información digital frente a la impresa, asegurando la validez de actos electrónicos`,
     satelites: [
@@ -578,7 +539,6 @@ export const datasetJusticiaDigital = [
     texto_esfera:   'Firma Autógrafa',
     radio_centro:   0.65,
     radio_satelite: 0.45,
-    tamanio:        5,
     orbita:         1,
     definicion:     `Rúbrica manuscrita utilizada tradicionalmente en documentos físicos, la cual sirve como estándar de comparación para otorgar la misma validez legal a la firma electrónica avanzada en procedimientos digitales`,
     satelites: [
@@ -600,7 +560,6 @@ export const datasetJusticiaDigital = [
     texto_esfera:   'Disponibilidad',
     radio_centro:   0.65,
     radio_satelite: 0.45,
-    tamanio:        5,
     orbita:         1,
     definicion:     `Certeza técnica de que los sistemas y la información electrónica estarán accesibles para los usuarios autorizados cuando sea necesario para el ejercicio de sus derechos procesales y legales`,
     satelites: [
@@ -621,7 +580,6 @@ export const datasetJusticiaDigital = [
     texto_esfera:   'Integridad',
     radio_centro:   0.65,
     radio_satelite: 0.45,
-    tamanio:        5,
     orbita:         1,
     definicion:     `Se considera que un documento electrónico o mensaje de datos es íntegro si ha permanecido completo e inalterado independientemente de los cambios que haya sufrido el medio que lo contiene`,
     satelites: [
@@ -644,7 +602,6 @@ export const datasetJusticiaDigital = [
     texto_esfera:   'Confidencialidad',
     radio_centro:   0.65,
     radio_satelite: 0.45,
-    tamanio:        5,
     orbita:         1,
     definicion:     `Elemento esencial de la seguridad que asegura que la información del expediente digital sea accesible únicamente para las partes autorizadas, impidiendo la divulgación de datos sensibles a terceros`,
     satelites: [
@@ -667,7 +624,6 @@ export const datasetJusticiaDigital = [
     texto_esfera:   'Mensaje de Datos',
     radio_centro:   0.65,
     radio_satelite: 0.45,
-    tamanio:        5,
     orbita:         1,
     definicion:     `Información generada, enviada, recibida o archivada por medios electrónicos u ópticos, la cual posee validez jurídica plena bajo el principio de equivalencia funcional establecido en la ley`,
     satelites: [
@@ -682,7 +638,6 @@ export const datasetJusticiaDigital = [
       { id: 12, orbita: 3, vinculo: 'Mensaje de datos - Digitalización' },
     ],
   },
+]
 
-];
-
-export default datasetJusticiaDigital;
+export default NODOS_TEMA
